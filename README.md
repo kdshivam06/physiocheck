@@ -1,98 +1,30 @@
+# PhysioCheck
 
-PhysioCheck – AI Exercise Detection Prototype
+PhysioCheck is a local webcam prototype for exercise feedback. It uses OpenCV to capture frames, MediaPipe Pose to estimate landmarks, and joint-angle and visibility rules to evaluate repetitions. The exercise is selected manually.
 
-PhysioCheck is an **AI-powered physiotherapy prototype** that uses real-time computer vision to detect exercises, validate posture, count only correct repetitions, and provide **instant visual and voice feedback** using a single camera.
+## Supported exercises
 
----
+| Key | Exercise |
+| --- | --- |
+| `1` | Bicep curl |
+| `2` | Squat |
+| `3` | Lateral arm raise |
 
-## Overview
-This prototype demonstrates how **markerless human pose estimation** can be used to guide physiotherapy exercises safely without wearables or external sensors.
+Press lowercase `l` or `r` to select a side and `q` to quit. Exercise and side changes reset the counter. The app draws pose and form feedback and uses a background pyttsx3 worker for spoken cues.
 
----
+## Run locally
 
-## Features
-- Real-time human pose detection (33 landmarks)
-- Supported exercises:
-  - Bicep Curl
-  - Squats
-  - Lateral Arm Raises
-- Joint-angle–based posture validation
-- Counts **only valid repetitions**
-- Instant corrective feedback (audio + visual)
-- Confidence gating for body visibility
-- Fully on-device processing
+Use a webcam, a desktop session, and a Python environment with OpenCV, NumPy, pyttsx3, and a MediaPipe release that exposes the legacy `mediapipe.solutions.pose` API. Check that API before starting the program.
 
----
-
-## Tech Stack
-- Python  
-- OpenCV  
-- MediaPipe  
-- NumPy  
-- pyttsx3  
-
----
-
-## Requirements
-- Python 3.9 – 3.11
-- Webcam
-- Stable lighting environment
-
----
-
-## Setup
-
-### Install Dependencies
-```bash
-pip install opencv-python mediapipe numpy pyttsx3
-````
-
----
-
-## Run
-
-```bash
+```sh
+python -c "import mediapipe as mp; print(mp.solutions.pose.Pose)"
 python physio.py
 ```
 
----
+The setup command above checks for a compatible MediaPipe API. Voice playback also requires a working system speech driver.
 
-## Controls
+## Evaluation
 
-```
-1  → Bicep Curl
-2  → Squats
-3  → Arm Raise
-L  → Left side
-R  → Right side
-Q  → Quit
-```
+A repetition counts when the selected exercise's state machine completes and its form checks pass. This is a rule-based prototype. Performance and counting accuracy depend on framing, camera angle, lighting, and hardware. Clinical use and clinical accuracy have not been validated.
 
----
-
-## Working
-
-1. Captures live video input from camera
-2. Detects body landmarks using MediaPipe
-3. Calculates joint angles and movement stages
-4. Validates posture using physiotherapy rules
-5. Provides real-time corrective feedback
-6. Counts only correct repetitions
-
----
-
-## Limitations
-
-* No tactile feedback (pain or muscle resistance not detected)
-* Accuracy depends on camera quality and lighting
-
-
----
-
-## Disclaimer
-
-This is a **prototype for demonstration purposes** only and is not a certified medical system.
-Clinical validation is required before real-world use.
-
-```
-
+Record pose-processing frame times and compare counts with manually labeled, consented clips before publishing FPS or counting accuracy. Report the clip count, resolution, hardware, and per-exercise errors alongside results.
