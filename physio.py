@@ -588,14 +588,16 @@ class AI_Gym_Trainer:
                 body_angle = 0
                 
                 # Check body visibility
-                if results.pose_landmarks:
-                    self.body_visible = self.check_body_visibility(results.pose_landmarks.landmark)
-                    if not self.body_visible:
-                        self.body_invisible_count += 1
-                        if self.body_invisible_count > 30:
-                             feedback_text = "Step back to show full body"
-                    else:
-                        self.body_invisible_count = 0
+                self.body_visible = (
+                    results.pose_landmarks is not None
+                    and self.check_body_visibility(results.pose_landmarks.landmark)
+                )
+                if self.body_visible:
+                    self.body_invisible_count = 0
+                else:
+                    self.body_invisible_count += 1
+                    if self.body_invisible_count > 30:
+                        feedback_text = "Step back to show full body"
                 
                 try:
                     if self.body_visible and results.pose_landmarks:
