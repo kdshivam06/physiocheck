@@ -14,9 +14,10 @@ Press lowercase `l` or `r` to select a side and `q` to quit. Exercise and side c
 
 ## Run locally
 
-Use a webcam, a desktop session, and a Python environment with OpenCV, NumPy, pyttsx3, and a MediaPipe release that exposes the legacy `mediapipe.solutions.pose` API. Check that API before starting the program.
+Use a webcam, a desktop session, and a Python 3.11 environment on a supported MediaPipe platform. The requirements file includes a MediaPipe release that exposes the legacy `mediapipe.solutions.pose` API.
 
 ```sh
+python -m pip install -r requirements.txt
 python -c "import mediapipe as mp; print(mp.solutions.pose.Pose)"
 python physio.py
 ```
